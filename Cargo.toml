@@ -56,7 +56,7 @@ features = ["named-colors"]
 optional = true
 
 [dev-dependencies]
-anyhow = "1.0.102"
+anyhow = "1.0.105"
 clap = { version = "4.6.1", features = ["derive"] }
 csscolorparser = "0.9.0"
 image = "0.25.10"
