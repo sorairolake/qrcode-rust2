@@ -77,43 +77,52 @@ impl Bits {
             #[expect(clippy::cast_possible_truncation)]
             (0, 0..=8) => {
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number << (8 - b)) as u8);
             }
             #[expect(clippy::cast_possible_truncation)]
             (0, _) => {
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number >> (b - 8)) as u8);
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number << (16 - b)) as u8);
             }
             #[expect(clippy::cast_possible_truncation)]
             (_, 0..=8) => {
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data[last_index] |= (number << (8 - b)) as u8;
             }
             #[expect(clippy::cast_possible_truncation)]
             (_, 9..=16) => {
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data[last_index] |= (number >> (b - 8)) as u8;
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number << (16 - b)) as u8);
             }
             #[expect(clippy::cast_possible_truncation)]
             _ => {
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data[last_index] |= (number >> (b - 8)) as u8;
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number >> (b - 16)) as u8);
                 // TODO: use `u16::truncate()` when stable.
-                // <https://github.com/rust-lang/rust/issues/154330>
+                //
+                // - <https://github.com/rust-lang/rust/issues/154330>
                 self.data.push((number << (24 - b)) as u8);
             }
         }
