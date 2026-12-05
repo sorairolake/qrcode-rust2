@@ -16,7 +16,7 @@ use crate::{error::Result, types::Mode};
 fn alphanumeric_digit(character: u8) -> u16 {
     match character {
         b'0'..=b'9' => (character - b'0').into(),
-        b'A'..=b'Z' => (character - b'A').into() + 10,
+        b'A'..=b'Z' => u16::from(character - b'A') + 10,
         b' ' => 36,
         b'$' => 37,
         b'%' => 38,
