@@ -101,7 +101,7 @@ impl Canvas {
             }
             Version::RectMicro(a) => {
                 let index = a.index();
-                let ec_level = (self.ec_level != EcLevel::M).into();
+                let ec_level = usize::from(self.ec_level != EcLevel::M);
                 let version_info_left = RMQR_VERSION_INFOS_L[index][ec_level];
                 let version_info_right = RMQR_VERSION_INFOS_R[index][ec_level];
                 self.draw_number(
