@@ -63,7 +63,7 @@ impl Bits {
     /// ```
     pub fn push_fnc1_second_position(&mut self, application_indicator: u8) -> Result<()> {
         self.push_mode_indicator(ExtendedMode::Fnc1Second)?;
-        self.push_number(8, u16::from(application_indicator));
+        self.push_number(8, application_indicator.into());
         Ok(())
     }
 }
