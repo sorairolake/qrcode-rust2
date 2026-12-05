@@ -39,7 +39,7 @@ impl Canvas {
 
     /// Draws the format info patterns for an encoded number.
     pub(super) fn draw_format_info_patterns_with_number(&mut self, format_info: u16) {
-        let format_info = u32::from(format_info);
+        let format_info = format_info.into();
         match self.version {
             Version::Micro(_) => {
                 self.draw_number(
@@ -101,7 +101,7 @@ impl Canvas {
             }
             Version::RectMicro(a) => {
                 let index = a.index();
-                let ec_level = usize::from(self.ec_level != EcLevel::M);
+                let ec_level = (self.ec_level != EcLevel::M).into();
                 let version_info_left = RMQR_VERSION_INFOS_L[index][ec_level];
                 let version_info_right = RMQR_VERSION_INFOS_R[index][ec_level];
                 self.draw_number(
