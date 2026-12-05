@@ -82,7 +82,7 @@ fn find_min_version(length: usize, ec_level: EcLevel) -> Version {
         base + 1
     };
     let base = u8::try_from(base).unwrap();
-    let version = NormalVersion::try_from(base + 1).unwrap();
+    let version = (base + 1).try_into().unwrap();
     Version::Normal(version)
 }
 

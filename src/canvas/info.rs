@@ -39,7 +39,7 @@ impl Canvas {
 
     /// Draws the format info patterns for an encoded number.
     pub(super) fn draw_format_info_patterns_with_number(&mut self, format_info: u16) {
-        let format_info = u32::from(format_info);
+        let format_info = format_info.into();
         match self.version {
             Version::Micro(_) => {
                 self.draw_number(

@@ -16,8 +16,8 @@ impl Bits {
     /// Returns [`Err`] on overflow.
     pub fn push_byte_data(&mut self, data: &[u8]) -> Result<()> {
         self.push_header(Mode::Byte, data.len())?;
-        for b in data {
-            self.push_number(8, u16::from(*b));
+        for &b in data {
+            self.push_number(8, b.into());
         }
         Ok(())
     }

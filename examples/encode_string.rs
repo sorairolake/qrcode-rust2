@@ -8,7 +8,7 @@
 
 use anyhow::Context;
 use clap::{Parser, ValueEnum};
-use qrcode2::{EcLevel, MicroVersion, NormalVersion, QrCode, RectMicroVersion, Version};
+use qrcode2::{EcLevel, QrCode, Version};
 
 #[derive(Debug, Parser)]
 #[command(version, about)]
@@ -90,17 +90,20 @@ fn main() -> anyhow::Result<()> {
     let code = if let Some(sv) = opt.symbol_version {
         let version = match opt.variant {
             Variant::Normal => {
-                let version = NormalVersion::try_from(sv[0])
+                let version = sv[0]
+                    .try_into()
                     .context("could not set a QR code model 2 version")?;
                 Version::Normal(version)
             }
             Variant::Micro => {
-                let version = MicroVersion::try_from(sv[0])
+                let version = sv[0]
+                    .try_into()
                     .context("could not set a Micro QR code version")?;
                 Version::Micro(version)
             }
             Variant::Rmqr => {
-                let version = RectMicroVersion::try_from((sv[0], sv[1]))
+                let version = (sv[0], sv[1])
+                    .try_into()
                     .context("could not set a rMQR code version")?;
                 Version::RectMicro(version)
             }
