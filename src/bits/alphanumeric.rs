@@ -15,8 +15,8 @@ use crate::{error::Result, types::Mode};
 /// The conversion is specified in ISO/IEC 18004:2006, §8.4.3, Table 5.
 fn alphanumeric_digit(character: u8) -> u16 {
     match character {
-        b'0'..=b'9' => u16::from(character - b'0'),
-        b'A'..=b'Z' => u16::from(character - b'A') + 10,
+        b'0'..=b'9' => (character - b'0').into(),
+        b'A'..=b'Z' => (character - b'A').into() + 10,
         b' ' => 36,
         b'$' => 37,
         b'%' => 38,
