@@ -34,7 +34,7 @@ impl Module {
     /// Checks whether a module is dark.
     #[must_use]
     pub fn is_dark(self) -> bool {
-        Color::from(self) == Color::Dark
+        self.into() == Color::Dark
     }
 
     /// Applies a mask to the unmasked modules.
