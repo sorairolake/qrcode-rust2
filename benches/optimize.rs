@@ -17,9 +17,7 @@ const VERSION: Version = Version::Normal(NormalVersion::V40);
 /// Worst case for the run-boundary DP: every character is its own run, so the
 /// run count `k` equals the input length `n` and the DP does `O(k^2)` work.
 fn alternating(n: usize) -> Vec<u8> {
-    (0..n)
-        .map(|i| if i % 2 == 0 { b'A' } else { b'1' })
-        .collect()
+    b"A1".iter().copied().cycle().take(n).collect()
 }
 
 fn bench_dp(b: &mut Bencher, data: &[u8]) {
