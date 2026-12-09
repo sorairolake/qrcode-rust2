@@ -10,7 +10,7 @@ use qrcode2::{
     NormalVersion, Version,
     optimize::{self, Parser},
 };
-use test::{Bencher, black_box};
+use test::Bencher;
 
 const VERSION: Version = Version::Normal(NormalVersion::V40);
 
@@ -23,12 +23,12 @@ fn alternating(n: usize) -> Vec<u8> {
 }
 
 fn bench_dp(b: &mut Bencher, data: &[u8]) {
-    b.iter(|| optimize::optimize(black_box(data), VERSION));
+    b.iter(|| optimize::optimize(test::black_box(data), VERSION));
 }
 
 fn bench_greedy(b: &mut Bencher, data: &[u8]) {
     b.iter(|| {
-        Parser::new(black_box(data))
+        Parser::new(test::black_box(data))
             .optimize(VERSION)
             .collect::<Vec<_>>()
     });
