@@ -108,8 +108,14 @@ impl<'a, P: Pixel> Renderer<'a, P> {
             horizontal_modules_count * vertical_modules_count,
             content.len()
         );
-        let horizontal_modules_count = horizontal_modules_count.try_into().unwrap();
-        let vertical_modules_count = vertical_modules_count.try_into().unwrap();
+        // TODO: use `usize::strict_cast()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/157388>
+        let horizontal_modules_count = horizontal_modules_count as u32;
+        // TODO: use `usize::strict_cast()` when stable.
+        //
+        // - <https://github.com/rust-lang/rust/issues/157388>
+        let vertical_modules_count = vertical_modules_count as u32;
         let module_size = P::default_unit_size();
         let dark_color = P::default_color(Color::Dark);
         let light_color = P::default_color(Color::Light);
