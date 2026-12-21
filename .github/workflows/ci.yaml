@@ -48,10 +48,6 @@ jobs:
         with:
           toolchain: ${{ matrix.toolchain }}
           target: ${{ matrix.target }}
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: ${{ matrix.target }}
       - name: Check a package
         run: cargo check --target ${{ matrix.target }}
       - name: Check a package (no default features)
@@ -96,10 +92,6 @@ jobs:
         with:
           toolchain: ${{ matrix.toolchain }}
           target: ${{ matrix.target }}
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: ${{ matrix.target }}
       - name: Run tests
         run: cargo test --target ${{ matrix.target }}
       - name: Run tests (no default features)
@@ -116,8 +108,6 @@ jobs:
         with:
           toolchain: nightly
           components: rustfmt
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run formatter in check mode
         run: cargo fmt --check
 
@@ -132,8 +122,6 @@ jobs:
         with:
           toolchain: nightly
           components: clippy
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run linter
         run: cargo clippy -- -D warnings
       - name: Run linter (no default features)
@@ -149,8 +137,6 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: nightly
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run linter
         env:
           RUSTDOCFLAGS: "--cfg docsrs -D warnings"
@@ -166,8 +152,6 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           toolchain: nightly
-      - name: Cache build artifacts
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run benchmarks
         run: cargo bench
 
